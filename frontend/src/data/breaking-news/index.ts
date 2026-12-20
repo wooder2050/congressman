@@ -2,6 +2,44 @@ import type { BreakingNewsItem } from "./types";
 
 export const breakingNews: BreakingNewsItem[] = [
   {
+    id: "2026-12-20-chief-justice-impeachment-assembly-legal-team",
+    title:
+      "국회, 조희대 탄핵심판 대리인단 9명 발표 — 민주당, 사법권 독립 침해 주장 · 국민의힘, 탄핵 기각 촉구",
+    description:
+      "국회 탄핵소추단은 20일 국회 소통관에서 조희대 대법원장 탄핵심판을 맡을 국회 측 법률대리인 9명의 명단을 발표했습니다. 국회 측 대리인단에는 한동수 전 대검찰청 감찰부장과 서상범 전 대통령비서실 법무비서관이 포함됐습니다. 조 대법원장 측은 앞서 이종석 전 헌법재판소장과 이은애 전 헌법재판관 등 4명의 대리인 선임계를 헌법재판소에 냈습니다. 더불어민주당(민주당) 소속 서영교 국회 법제사법위원장은 조 대법원장이 사법권의 독립을 침해했다고 주장했습니다. 소추단은 헌법재판소에 증거입증계획을 제출하고 탄핵 인용을 구하겠다고 밝혔습니다. 국민의힘은 이날 서울 신촌과 광화문에서 피켓 시위를 열고 헌법재판소에 탄핵 기각을 촉구했습니다. 장동혁 국민의힘 대표는 신촌에서 김민석 민주당 대표가 탄핵을 민주주의의 성장통으로 표현한 것을 비판했습니다. 첫 변론준비기일은 29일입니다.",
+    date: "2026-12-20",
+    category: "politics",
+    items: [
+      {
+        label: "서영교 (민주, 국회 법제사법위원장, 국회 소통관 기자회견)",
+        value: '"조희대 대법원장이 법원의 독립을 침해한 것이다."',
+        memberId: "TKJ4800F",
+      },
+      {
+        label: "장동혁 (국민의힘, 대표, 신촌 피켓 시위 전 기자 질의)",
+        value:
+          '"민주주의를 사망케 해놓고 성장통이라고 이야기하는 것 자체가 민주당이 지금의 사태를 전혀 인식하지 못하고 있다는 것"',
+        memberId: "KFM1081G",
+      },
+    ],
+    sources: [
+      {
+        title:
+          "“조희대 탄핵 인용 이끌어낼 것” 국회 대리인단에 한동수·서상범 등 9명 발표 / 미디어오늘",
+        url: "https://www.mediatoday.co.kr/news/articleView.html?idxno=339225",
+      },
+      {
+        title: "전직 헌재소장 vs 대통령 탄핵 대리인…조희대 헌재 심판 맞대결 / 더팩트",
+        url: "https://news.tf.co.kr/read/life/2403269.htm",
+      },
+      {
+        title: '장동혁 "김민석 성장통 발언, 정권 명 단축하는 한마디 될 것" / SBS',
+        url: "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901709&plink=ORI&cooper=NAVER",
+      },
+    ],
+    active: true,
+  },
+  {
     id: "2026-12-19-chief-justice-impeachment-weekend-campaigns",
     title:
       "조희대 탄핵 주말 여론전 — 민주당, 호남 방문·당내선 사과도 · 국민의힘, 대구 도보행진·탄핵 규탄",
