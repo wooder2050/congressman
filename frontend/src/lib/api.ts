@@ -37,6 +37,7 @@ import type {
   RecentActivity,
 } from "@/types";
 import type { BreakingNewsItem } from "@/data/breaking-news/types";
+import { SCHEDULE_PAGE_SIZE } from "@/lib/constants";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL;
 
@@ -460,6 +461,16 @@ export async function getSchedules(params: {
   if (params.page) searchParams.set("page", String(params.page));
   if (params.limit) searchParams.set("limit", String(params.limit));
   return fetchApi(`/api/schedules?${searchParams.toString()}`);
+}
+
+/** /schedule 첫 페이지 서버 선조회. 렌더가 오래 막히지 않게 3초로 제한한다 */
+export async function getFirstSchedules(
+  termId: number,
+): Promise<{ schedules: Schedule[]; total: number }> {
+  return fetchApi(`/api/schedules?termId=${termId}&page=1&limit=${SCHEDULE_PAGE_SIZE}`, {
+    revalidate: 600,
+    timeoutMs: 3000,
+  });
 }
 
 export async function getCommitteeStats(termId: number): Promise<CommitteeStats[]> {

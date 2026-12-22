@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/utils";
 import type { Schedule } from "@/types";
 import { ScheduleListSkeleton } from "@/components/skeletons/ScheduleSkeleton";
 import AdSlot from "@/components/ads/AdSlot";
+import { SCHEDULE_PAGE_SIZE } from "@/lib/constants";
 
 /** 광고를 이 순번 뒤에 넣는다(0-based). 뒤에 최소 3건이 남을 때만 */
 const AD_AFTER_INDEX = 3;
@@ -17,9 +18,9 @@ const AD_MIN_REMAINING = 3;
 
 interface ScheduleListInnerProps {
   termId: number;
+  /** 서버가 미리 받은 첫 페이지(전체 필터). HTML에 일정이 담겨 검색엔진이 읽을 수 있다 */
+  initialData?: { schedules: Schedule[]; total: number };
 }
-
-const LIMIT = 30;
 
 const typeOptions = [
   { id: null, label: "전체" },
@@ -94,7 +95,7 @@ function ScheduleItem({ schedule }: { schedule: Schedule }) {
   );
 }
 
-export default function ScheduleListInner({ termId }: ScheduleListInnerProps) {
+export default function ScheduleListInner({ termId, initialData }: ScheduleListInnerProps) {
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [page, setPage] = useState(1);
 
@@ -107,17 +108,19 @@ export default function ScheduleListInner({ termId }: ScheduleListInnerProps) {
     () => ({
       termId,
       page,
-      limit: LIMIT,
+      limit: SCHEDULE_PAGE_SIZE,
       ...(selectedType ? { type: selectedType } : {}),
     }),
     [termId, page, selectedType],
   );
 
-  const { data, isLoading, isError, error } = useCongressQuery(getSchedules, queryParams);
+  const { data, isLoading, isError, error } = useCongressQuery(getSchedules, queryParams, {
+    initialData: page === 1 && selectedType === null ? initialData : undefined,
+  });
 
   const schedules = data?.schedules ?? [];
   const total = data?.total ?? 0;
-  const totalPages = Math.ceil(total / LIMIT);
+  const totalPages = Math.ceil(total / SCHEDULE_PAGE_SIZE);
 
   if (isError) throw error;
 

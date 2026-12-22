@@ -356,3 +356,6 @@ export const TOPIC_EXPLANATIONS: Record<string, string> = {
   "안전·치안":
     " 국민의 안전과 치안 유지에 영향을 줍니다. 재난 대응, 범죄 예방, 소방·경찰 인력 등 안전한 사회를 만드는 기반이 됩니다.",
 };
+
+/** /schedule 목록 한 페이지 건수 — 서버 선조회와 클라이언트 조회가 같은 값을 써야 한다 */
+export const SCHEDULE_PAGE_SIZE = 30;
