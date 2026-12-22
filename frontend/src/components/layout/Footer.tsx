@@ -26,30 +26,42 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-(--color-text-tertiary)">
             <Link
               href="/about"
+              prefetch={false}
               className="font-semibold underline hover:text-(--color-text-secondary)"
             >
               서비스 소개
             </Link>
             <Link
               href="/about/methodology"
+              prefetch={false}
               className="underline hover:text-(--color-text-secondary)"
             >
               데이터 방법론
             </Link>
-            <Link href="/glossary" className="underline hover:text-(--color-text-secondary)">
+            <Link
+              href="/glossary"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
               용어 사전
             </Link>
-            <Link href="/guide" className="underline hover:text-(--color-text-secondary)">
+            <Link
+              href="/guide"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
               입법 과정 안내
             </Link>
             <Link
               href="/local-elections/2026"
+              prefetch={false}
               className="underline hover:text-(--color-text-secondary)"
             >
               6·3 지방선거
             </Link>
             <Link
               href="/issues/audit-2026"
+              prefetch={false}
               className="underline hover:text-(--color-text-secondary)"
             >
               2026 국정감사
@@ -72,13 +84,25 @@ export default function Footer() {
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-(--color-text-tertiary)">
-            <Link href="/privacy" className="underline hover:text-(--color-text-secondary)">
+            <Link
+              href="/privacy"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
               개인정보처리방침
             </Link>
-            <Link href="/terms" className="underline hover:text-(--color-text-secondary)">
+            <Link
+              href="/terms"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
               이용약관
             </Link>
-            <Link href="/ads-policy" className="underline hover:text-(--color-text-secondary)">
+            <Link
+              href="/ads-policy"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
               광고 정책
             </Link>
           </div>

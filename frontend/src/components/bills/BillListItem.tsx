@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "@/components/ui/IntentLink";
 import ColorBadge from "@/components/ui/color-badge";
 import BookmarkButton from "@/components/ui/BookmarkButton";
 import { formatDate } from "@/lib/utils";
@@ -24,7 +24,7 @@ export default function BillListItem({ bill }: BillListItemProps) {
 
   return (
     <div className="flex items-start gap-2 rounded-xl border border-(--color-border-primary) bg-(--color-bg-primary) p-4 transition-colors hover:bg-(--color-bg-hover)">
-      <Link href={`/bills/${bill.id}`} className="min-w-0 flex-1 no-underline">
+      <IntentLink href={`/bills/${bill.id}`} className="min-w-0 flex-1 no-underline">
         <div className="mb-2 flex items-start justify-between gap-2">
           <h3 className="line-clamp-2 text-base font-semibold text-(--color-text-primary)">
             {bill.title}
@@ -54,7 +54,7 @@ export default function BillListItem({ bill }: BillListItemProps) {
           <span>{formatDate(bill.proposedDate)}</span>
           {bill.committee && <span>{bill.committee}</span>}
         </div>
-      </Link>
+      </IntentLink>
       <BookmarkButton billId={bill.id} />
     </div>
   );
