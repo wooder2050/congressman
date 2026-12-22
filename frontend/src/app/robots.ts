@@ -16,6 +16,7 @@ const BLOCKED_BOTS = [
   "Applebot-Extended",
   "Meta-ExternalAgent",
   "FacebookBot",
+  "meta-webindexer",
   "DataForSeoBot",
   "AhrefsBot",
   "SemrushBot",

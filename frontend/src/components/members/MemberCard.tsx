@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "@/components/ui/IntentLink";
 import ColorBadge from "@/components/ui/color-badge";
 import MemberBookmarkButton from "@/components/ui/MemberBookmarkButton";
 import MemberAvatar from "./MemberAvatar";
@@ -21,7 +21,7 @@ export default function MemberCard({ member }: MemberCardProps) {
         containIntrinsicSize: "0 88px",
       }}
     >
-      <Link
+      <IntentLink
         href={`/members/${member.id}?term=${term.termId}`}
         className="flex min-w-0 flex-1 items-center gap-4 no-underline"
       >
@@ -66,7 +66,7 @@ export default function MemberCard({ member }: MemberCardProps) {
             {getElectedLabel(term.electedCount)}
           </p>
         </div>
-      </Link>
+      </IntentLink>
       <MemberBookmarkButton memberId={member.id} />
     </div>
   );

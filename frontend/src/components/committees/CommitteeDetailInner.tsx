@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import IntentLink from "@/components/ui/IntentLink";
 import Image from "next/image";
 import { useCongressSuspenseQuery, useCongressQuery } from "@/hooks/useCongressQuery";
 import { getCommitteeDetail, getCommitteeMinutes } from "@/lib/api";
@@ -114,7 +115,7 @@ function StatCard({ label, value, color }: { label: string; value: string; color
 
 function MemberCard({ member, termId }: { member: CommitteeMemberInfo; termId: number }) {
   return (
-    <Link
+    <IntentLink
       href={`/members/${member.memberId}?term=${termId}`}
       className="flex items-center gap-2 rounded-lg border border-(--color-border-primary) bg-(--color-bg-primary) p-3 no-underline transition-shadow hover:shadow-sm"
     >
@@ -144,7 +145,7 @@ function MemberCard({ member, termId }: { member: CommitteeMemberInfo; termId: n
           </span>
         </div>
       </div>
-    </Link>
+    </IntentLink>
   );
 }
 
