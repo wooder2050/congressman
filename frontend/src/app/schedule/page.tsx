@@ -4,6 +4,7 @@ import PageIntro from "@/components/ui/page-intro";
 import RelatedEditorial from "@/components/ui/related-editorial";
 import ScheduleListInner from "@/components/schedules/ScheduleListInner";
 import { ScheduleListSkeleton } from "@/components/skeletons/ScheduleSkeleton";
+import { getFirstSchedules } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "국회 일정 — 오늘 본회의·상임위 의사일정 한눈에",
@@ -25,6 +26,8 @@ interface SchedulePageProps {
 export default async function SchedulePage({ searchParams }: SchedulePageProps) {
   const params = await searchParams;
   const termId = Number(params.term) || 22;
+  // 실패하거나 늦으면 기존처럼 브라우저에서 불러온다
+  const initialData = await getFirstSchedules(termId).catch(() => undefined);
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -55,7 +58,7 @@ export default async function SchedulePage({ searchParams }: SchedulePageProps) 
         />
       </div>
       <CongressWrapper key={termId} fallback={<ScheduleListSkeleton />}>
-        <ScheduleListInner termId={termId} />
+        <ScheduleListInner termId={termId} initialData={initialData} />
       </CongressWrapper>
     </div>
   );
