@@ -3,8 +3,8 @@ import Link from "next/link";
 export interface RelatedEditorialLink {
   label: string;
   href: string;
-  /** "분석" = 주간뉴스 기사, "용어" = 용어사전 */
-  kind: "분석" | "용어";
+  /** "분석" = 주간뉴스 기사, "용어" = 용어사전, "일정" = 일정 페이지 */
+  kind: "분석" | "용어" | "일정";
 }
 
 /**
