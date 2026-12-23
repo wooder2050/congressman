@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getElection } from "@/lib/api";
 import CongressWrapper from "@/common/CongressWrapper";
 import ElectionPageInner from "@/components/elections/ElectionPageInner";
@@ -53,6 +54,13 @@ export default async function ElectionPage({ params }: ElectionPageProps) {
           ],
         }}
       />
+
+      <Link
+        href="/elections/2027-04-07"
+        className="block rounded-xl border border-(--color-border-primary) bg-(--color-bg-secondary) p-4 text-sm font-medium text-(--color-text-primary) no-underline"
+      >
+        다음 선거: 2027년 4월 7일 재·보궐선거 지역·후보·일정 보기
+      </Link>
 
       <ElectionTrendWidget />
 
