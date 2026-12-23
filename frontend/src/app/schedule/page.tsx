@@ -44,6 +44,11 @@ export default async function SchedulePage({ searchParams }: SchedulePageProps) 
         <RelatedEditorial
           links={[
             {
+              kind: "일정",
+              label: "다음 국회 본회의는 언제? 날짜·시간·안건",
+              href: "/schedule/plenary",
+            },
+            {
               kind: "분석",
               label: "패스트트랙 330일 → 90일, 국회 룰이 바뀐다 — 8월 국회 최대 쟁점",
               href: "/weekly/2026-07-w4/패스트트랙-단축-국회법-8월-국회로",
