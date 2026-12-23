@@ -37,6 +37,7 @@ async function buildSitemap(id: number) {
       urlEntry(`${BASE}/votes`, { changefreq: "daily", priority: 0.8 }),
       urlEntry(`${BASE}/schedule`, { changefreq: "daily", priority: 0.7 }),
       urlEntry(`${BASE}/schedule/plenary`, { changefreq: "daily", priority: 0.7 }),
+      urlEntry(`${BASE}/elections/2027-04-07`, { changefreq: "daily", priority: 0.8 }),
       urlEntry(`${BASE}/map`, { changefreq: "monthly", priority: 0.6 }),
       urlEntry(`${BASE}/compare`, { changefreq: "monthly", priority: 0.5 }),
       urlEntry(`${BASE}/committees`, { changefreq: "weekly", priority: 0.7 }),
