@@ -2,6 +2,45 @@ import type { BreakingNewsItem } from "./types";
 
 export const breakingNews: BreakingNewsItem[] = [
   {
+    id: "2026-12-25-chief-justice-impeachment-hearing-request",
+    title:
+      "조희대 대법원장 탄핵심판 — 민주당 주도 소추단, 주 2~3회 집중심리 요청 방침 · 국민의힘, 기각 촉구",
+    description:
+      "국회 조희대 대법원장 탄핵소추단은 25일 헌법재판소에 주 2~3회 집중심리를 요청하겠다고 밝혔습니다. 더불어민주당(민주당)이 주도하는 소추단은 집중심리를 통해 소추 사유를 입증하고 심판 절차의 지연을 막을 수 있다고 설명했습니다. 소추단 대변인인 노종면 민주당 의원은 국회에서 기자들과 만나 조 대법원장 측이 국회의 증인 신청을 소추권 남용이라고 비판한 데 대해, 윤석열 전 대통령 측도 탄핵심판 당시 증인을 30명 넘게 신청했다고 밝혔습니다. 소추단은 비상계엄 당시 성명서 준비 경위를 확인하기 위해 노경필 법원행정처장의 21일 국회 법제사법위원회 답변을 추가 증거로 제출하겠다고 밝혔습니다. 국민의힘 장동혁 대표는 같은 날 평택역에서 시국선언을 하며 조 대법원장 탄핵 기각과 이재명 대통령의 형사재판 재개를 촉구했습니다. 국민의힘은 이틀째 도보 행진을 이어갔으며, 28일까지 수원과 광명 등을 거쳐 국회에서 대국민 보고대회를 열 계획이라고 밝혔습니다.",
+    date: "2026-12-25",
+    category: "politics",
+    items: [
+      {
+        label: "노종면 (민주, 국회 탄핵소추단 대변인, 국회 기자 문답)",
+        value:
+          '"헌재 상황이나 집중심리 가능성을 무시한 정치 공세가 아닌가 판단하고 있고, 오해가 자꾸 커지기 때문에 굳이 (집중심리 관련) 입장을 밝혔다"',
+        memberId: "RUZ25800",
+      },
+      {
+        label: "장동혁 (국민의힘, 대표, 평택역 시국선언)",
+        value:
+          '"성탄절도 잊고 칼바람 맞으며 걷는 청년들 걸음이 헛되지 않으려면 반드시 이재명 재판을 재개하고 대법원장 탄핵이 기각될 수 있게 싸워야 한다"',
+        memberId: "KFM1081G",
+      },
+    ],
+    sources: [
+      {
+        title: "국회 曺 탄핵소추단 “헌재에 주 2~3회 집중심리 요청하겠다” / 조선비즈",
+        url: "https://biz.chosun.com/policy/politics/assembly/2026/12/25/NJAHDOOU5VBVXDLFZDTNZR6XQY/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+      },
+      {
+        title:
+          "조희대 탄핵소추단 “헌재에 집중심리 요청할 것”… 국민의힘 “이 대통령 재판 재개해야” / 부산일보",
+        url: "https://www.busan.com/view/busan/view.php?code=2026122517352796553",
+      },
+      {
+        title: '국회 조희대 탄핵소추단 "주 2~3회 집중심리 필요" / 더팩트',
+        url: "https://news.tf.co.kr/read/ptoday/2405628.htm",
+      },
+    ],
+    active: true,
+  },
+  {
     id: "2026-12-24-plenary-adjournment-sunset-bills",
     title:
       "본회의 자동 산회로 일몰법안 8건 미상정 — 민주당, 29일 일괄 처리 추진 · 국민의힘, 24일 재개 요구",
