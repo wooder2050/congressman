@@ -2,6 +2,7 @@
 
 import { useCongressSuspenseQuery } from "@/hooks/useCongressQuery";
 import { getAttendance, getMemberVotes, getBills } from "@/lib/api";
+import { MEMBER_PAGE_REVALIDATE } from "@/lib/constants";
 import type { MemberTerm } from "@/types";
 import MemberActivitySummaryView from "./MemberActivitySummaryView";
 
@@ -22,17 +23,23 @@ export default function MemberActivitySummary({
   memberTerm,
 }: MemberActivitySummaryProps) {
   const termId = memberTerm.termId;
-  const { data: attendance } = useCongressSuspenseQuery(getAttendance, { memberId, termId });
+  const { data: attendance } = useCongressSuspenseQuery(getAttendance, {
+    memberId,
+    termId,
+    revalidate: MEMBER_PAGE_REVALIDATE,
+  });
   const { data: votesData } = useCongressSuspenseQuery(getMemberVotes, {
     memberId,
     termId,
     limit: 1,
+    revalidate: MEMBER_PAGE_REVALIDATE,
   });
   const { data: billsData } = useCongressSuspenseQuery(getBills, {
     memberId,
     termId,
     role: "representative",
     limit: 1,
+    revalidate: MEMBER_PAGE_REVALIDATE,
   });
 
   if (!attendance) return null;

@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import { Redis } from '@upstash/redis';
+import { deleteKeysByPrefix } from './scan-delete';
 
 @Injectable()
 export class RedisService implements OnModuleInit {
@@ -47,25 +48,10 @@ export class RedisService implements OnModuleInit {
 
   async invalidateByPrefix(prefix: string): Promise<void> {
     if (!this.client) return;
-    const client = this.client;
-
-    const scanAndDelete = async (cur: number): Promise<number> => {
-      const [nextCursor, keys] = await client.scan(cur, {
-        match: `${prefix}*`,
-        count: 1000,
-      });
-      if (keys.length > 0) {
-        await client.del(...keys);
-        this.logger.log(`Invalidated ${keys.length} keys with prefix "${prefix}"`);
-      }
-      return Number(nextCursor);
-    };
 
     try {
-      let cursor = await scanAndDelete(0);
-      while (cursor !== 0) {
-        cursor = await scanAndDelete(cursor);
-      }
+      const deleted = await deleteKeysByPrefix(this.client, prefix);
+      if (deleted > 0) this.logger.log(`Invalidated ${deleted} keys with prefix "${prefix}"`);
     } catch (err) {
       this.logger.warn(`Redis invalidateByPrefix failed for "${prefix}*" — TTL applies: ${err}`);
     }

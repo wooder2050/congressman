@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCongressSuspenseQuery } from "@/hooks/useCongressQuery";
 import { getBills } from "@/lib/api";
+import { MEMBER_PAGE_REVALIDATE } from "@/lib/constants";
 
 interface MemberRecentBillsProps {
   memberId: string;
@@ -33,6 +34,7 @@ export default function MemberRecentBills({
     termId,
     role: "representative",
     limit: 3,
+    revalidate: MEMBER_PAGE_REVALIDATE,
   });
 
   const bills = billsData.bills;
