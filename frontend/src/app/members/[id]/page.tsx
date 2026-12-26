@@ -23,6 +23,8 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 // CSR 본문이 의원 이름 검색에 잡히지 않던 문제의 대응 (2026-08 레드팀 검수).
 // 비용: 현직 300명 × 1회/일 재생성 — 지선 인시던트(수만 페이지)의 1% 규모.
 // 배포 후 1주 Vercel Observability에서 읽기:쓰기 비율 확인할 것.
+// 아래 조회에도 같은 값을 넘긴다: Next는 페이지 안에서 가장 짧은 fetch 주기를 따르므로
+// 하나라도 기본값(1h)이면 페이지 전체가 1시간마다 재생성된다.
 export const revalidate = 86400;
 
 // 빈 배열을 반환해 첫 방문 시 ISR로 정적 생성되도록 한다 (bills/[id]와 동일 패턴).
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: MemberDetailPageProps): Promi
   const [member, terms, scorecard] = await Promise.all([
     getMember(id),
     getMemberTerms(id),
-    getMemberScorecard({ memberId: id, termId: 22 }).catch(() => null),
+    getMemberScorecard({ memberId: id, termId: 22, revalidate }).catch(() => null),
   ]);
   if (!member) return { title: "의원 정보 없음" };
 
@@ -99,9 +101,9 @@ export default async function MemberDetailPage({ params }: MemberDetailPageProps
   const term22 = memberTerms.find((mt) => mt.termId === 22);
   const summaryData = term22
     ? await Promise.all([
-        getAttendance({ memberId: id, termId: 22 }),
-        getMemberVotes({ memberId: id, termId: 22, limit: 1 }),
-        getBills({ memberId: id, termId: 22, role: "representative", limit: 1 }),
+        getAttendance({ memberId: id, termId: 22, revalidate }),
+        getMemberVotes({ memberId: id, termId: 22, limit: 1, revalidate }),
+        getBills({ memberId: id, termId: 22, role: "representative", limit: 1, revalidate }),
       ]).catch(() => null)
     : null;
 
@@ -120,7 +122,7 @@ export default async function MemberDetailPage({ params }: MemberDetailPageProps
   const [assets, scorecard] = term22
     ? await Promise.all([
         getAssets(id).catch(() => null),
-        getMemberScorecard({ memberId: id, termId: 22 }).catch(() => null),
+        getMemberScorecard({ memberId: id, termId: 22, revalidate }).catch(() => null),
       ])
     : [null, null];
   const glanceSlot = term22 ? (
