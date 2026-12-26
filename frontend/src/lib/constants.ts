@@ -359,3 +359,10 @@ export const TOPIC_EXPLANATIONS: Record<string, string> = {
 
 /** /schedule 목록 한 페이지 건수 — 서버 선조회와 클라이언트 조회가 같은 값을 써야 한다 */
 export const SCHEDULE_PAGE_SIZE = 30;
+
+/**
+ * 의원 상세가 서버에서 그려질 때 쓰는 조회 주기(24h) — members/[id]/page.tsx의 revalidate와 같은 값.
+ * 클라이언트 컴포넌트의 suspense 쿼리도 SSR 때 실행되므로, 하나라도 기본값(1h)이면
+ * Next가 가장 짧은 주기를 따라 페이지 전체를 1시간마다 재생성한다. 브라우저 조회에는 영향이 없다.
+ */
+export const MEMBER_PAGE_REVALIDATE = 86400;

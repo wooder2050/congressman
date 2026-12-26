@@ -248,9 +248,11 @@ export async function getAttendance(params: {
 export async function getAbsenceDetails(params: {
   memberId: string;
   termId: number;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<AbsenceDetail[]> {
   return fetchApi(`/api/attendance/absence?memberId=${params.memberId}&termId=${params.termId}`, {
-    revalidate: 3600,
+    revalidate: params.revalidate ?? 3600,
   });
 }
 
@@ -348,9 +350,11 @@ export async function getMemberVotes(params: {
 export async function getMonthlyAttendance(params: {
   memberId: string;
   termId: number;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<MonthlyAttendance[]> {
   return fetchApi(`/api/members/${params.memberId}/monthly-attendance?termId=${params.termId}`, {
-    revalidate: 3600,
+    revalidate: params.revalidate ?? 3600,
   });
 }
 
