@@ -14,6 +14,7 @@ import {
 } from "@/lib/local-election-result";
 import LocalCandidateCard from "./LocalCandidateCard";
 import LocalResultCandidateRow from "./LocalResultCandidateRow";
+import AdSlot from "@/components/ads/AdSlot";
 import RacePollTimeseries from "@/components/polls/RacePollTimeseries";
 
 interface Props {
@@ -324,6 +325,9 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
           <RacePollTimeseries raceId={race.id} />
         </div>
       )}
+
+      {/* 광고 — 개표 결과 뒤. 무투표·단독 후보나 득표가 없는 얇은 화면은 제외한다 */}
+      {showResults && race.candidates.length >= 2 && <AdSlot placement="race-result" />}
 
       {/* 시도 페이지로 돌아가기 — 모바일에서 페이지 하단 액션으로도 노출 */}
       <section className="border-t border-(--color-border-primary) pt-4">

@@ -69,6 +69,8 @@ export const AD_PLACEMENTS = {
   "member-detail": { slot: AD_UNITS.member, sizing: "content-250" },
   "committee-detail": { slot: AD_UNITS.committee, sizing: "content-250" },
   "schedule-list": { slot: AD_UNITS.schedule, sizing: "content-250" },
+  /** 지방선거 선거구 — 개표 결과 뒤. 후보 2명 이상이고 득표 결과가 있는 화면에만(후보자 개인 페이지는 제외) */
+  "race-result": { slot: AD_UNITS.section, sizing: "content-250" },
 } as const satisfies Record<string, AdPlacementConfig>;
 
 export type AdPlacementKey = keyof typeof AD_PLACEMENTS;
