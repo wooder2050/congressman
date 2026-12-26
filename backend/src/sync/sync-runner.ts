@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { Redis } from '@upstash/redis';
+import { deleteKeysByPrefix } from '../redis/scan-delete';
 import { AssemblyApiService } from './services/assembly-api.service';
 import { SyncLogService } from './services/sync-log.service';
 import { MemberSyncService } from './services/member-sync.service';
@@ -107,18 +108,9 @@ async function invalidateCache(command: string) {
   }
 
   for (const prefix of prefixes) {
-    const scanAndDelete = async (cur: number): Promise<number> => {
-      const [nextCursor, keys] = await redis.scan(cur, { match: `${prefix}*`, count: 1000 });
-      if (keys.length > 0) {
-        await redis.del(...keys);
-        console.log(`[SyncRunner] Invalidated ${keys.length} cache keys (${prefix}*)`);
-      }
-      return Number(nextCursor);
-    };
-
-    let cursor = await scanAndDelete(0);
-    while (cursor !== 0) {
-      cursor = await scanAndDelete(cursor);
+    const deleted = await deleteKeysByPrefix(redis, prefix);
+    if (deleted > 0) {
+      console.log(`[SyncRunner] Invalidated ${deleted} cache keys (${prefix}*)`);
     }
   }
 }
