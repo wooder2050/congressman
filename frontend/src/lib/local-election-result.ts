@@ -49,6 +49,21 @@ export function sortByResult<T extends ResultFields>(candidates: T[]): T[] {
 }
 
 /**
+ * 득표율이 비어 있는 선거구의 득표율을 득표수로 계산해 채운다(득표수 ÷ 후보 득표 합계).
+ * 선관위 득표율과 같은 기준(유효투표 대비)이 되려면 모든 후보의 득표수가 있어야 하므로,
+ * 한 명이라도 비어 있으면 계산하지 않고 원본을 그대로 돌려준다.
+ * 비례대표는 정당 득표가 후보마다 중복 저장돼 있어 호출하는 쪽에서 제외한다.
+ */
+export function fillVoteRates<T extends ResultFields>(candidates: T[]): T[] {
+  if (candidates.length < 2 || candidates.some((c) => c.voteCount == null)) return candidates;
+  const total = candidates.reduce((sum, c) => sum + (c.voteCount ?? 0), 0);
+  if (total === 0) return candidates;
+  return candidates.map((c) =>
+    c.voteRate != null ? c : { ...c, voteRate: ((c.voteCount ?? 0) / total) * 100 },
+  );
+}
+
+/**
  * race 개표 상태.
  *  - "won"      : 공식 당선 확정 (isWinner=true 또는 status=completed). NEC 당선인 API 기반.
  *  - "leading"  : 당선 유력 (우리가 추정). 보수적 — 남은 표로 역전 불가 + 개표율 50%+일 때만.
@@ -80,6 +95,8 @@ interface CallRace {
 function isSingleWinnerRace(race: CallRace): boolean {
   const type = race.electionType ?? "";
   if (type.endsWith("-proportional")) return false;
+  // 지역구 기초의원은 중선거구(2인 이상)다. DB의 seatCount가 1로 남아 있어 유형으로 거른다
+  if (type === "local-council") return false;
   if ((race.seatCount ?? 1) > 1) return false;
   return true;
 }

@@ -7,6 +7,7 @@ import { getLocalElectionRace } from "@/lib/api";
 import { electionTypeLabel, sidoToShort } from "@/constants/local-elections";
 import type { LocalElectionCandidateDetail, LocalElectionType } from "@/types";
 import {
+  fillVoteRates,
   isCandidateWon,
   isElectionMode,
   isRaceTallied,
@@ -102,7 +103,9 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
   // 개표 완료 시 비례 외 후보는 득표순(당선자 우선) 정렬
   const orderedCandidates = useMemo(() => {
     if (!race) return [];
-    return showResults ? sortByResult(race.candidates) : race.candidates;
+    if (!showResults) return race.candidates;
+    const sorted = sortByResult(race.candidates);
+    return PROPORTIONAL_TYPES.has(race.electionType) ? sorted : fillVoteRates(sorted);
   }, [race, showResults]);
 
   // 개표 결과 요약: 최다 득표(바 정규화 기준)와 1·2위 격차
@@ -117,7 +120,15 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
       top.voteCount != null && runnerUp?.voteCount != null
         ? top.voteCount - runnerUp.voteCount
         : null;
-    return { winner: wonIds.has(top.id) ? top : null, maxVoteCount, gapRate, gapVotes };
+    // 당선자가 여러 명인 선거구(기초의원)는 1·2위 격차가 의미 없어 이름만 나열한다
+    const winners = orderedCandidates.filter((c) => wonIds.has(c.id));
+    return {
+      winner: winners.length === 1 ? winners[0] : null,
+      winners,
+      maxVoteCount,
+      gapRate,
+      gapVotes,
+    };
   }, [showResults, orderedCandidates, wonIds]);
 
   if (!race) {
@@ -194,7 +205,9 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
         </p>
         {resultMode && !showResults && (
           <p className="text-xs text-(--color-text-tertiary)">
-            개표가 진행 중입니다. 득표 결과는 NEC 당선인 정보가 이관되는 대로 자동 반영됩니다.
+            {finalized
+              ? "이 선거구는 득표 자료가 없습니다. 후보자 수가 선출 인원을 넘지 않으면 투표 없이 당선인이 결정됩니다."
+              : "개표가 진행 중입니다. 득표 결과는 NEC 당선인 정보가 이관되는 대로 자동 반영됩니다."}
           </p>
         )}
         {showResults && !finalized && (
@@ -205,7 +218,7 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
         )}
         {showResults && finalized && wonIds.size === 0 && (
           <p className="text-xs text-(--color-text-tertiary)">
-            개표가 완료됐습니다. 의석별 당선인은 NEC 당선인 정보가 이관되는 대로 반영됩니다.
+            득표 순위입니다. 당선인 정보는 선거관리위원회 자료를 확인하는 대로 반영합니다.
           </p>
         )}
         {isProportional && !resultMode && (
@@ -255,6 +268,17 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
                   차이
                 </p>
               )}
+            </div>
+          )}
+
+          {resultSummary && resultSummary.winners.length > 1 && (
+            <div className="border-b border-(--color-border-primary) px-4 py-3.5">
+              <p className="text-xs font-semibold tracking-wide text-(--color-text-tertiary)">
+                당선 {resultSummary.winners.length}명
+              </p>
+              <p className="mt-0.5 text-lg font-bold text-(--color-text-primary)">
+                {resultSummary.winners.map((c) => c.name).join(" · ")}
+              </p>
             </div>
           )}
 
