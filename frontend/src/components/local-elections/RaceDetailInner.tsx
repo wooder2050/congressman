@@ -77,6 +77,7 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
   const resultMode = isElectionMode(race?.electionStatus, race?.candidates);
   const tallied = race ? isRaceTallied(race.candidates) : false;
   const showResults = resultMode && tallied;
+  const hasVotes = race?.candidates.some((c) => c.voteCount != null) ?? false;
   // 개표 완료 여부 — 전역 status가 completed, 당선자 확정, 또는 race 개표율이 사실상 100%(≥99%)일 때 "개표 완료".
   // 다인선거구·비례는 당선자(isWinner)를 단정하지 않아도 개표율로 완료를 판정한다(당선 표기는 wonIds로 별도 처리).
   const finalized =
@@ -216,6 +217,11 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
             수 있습니다.
           </p>
         )}
+        {showResults && finalized && !hasVotes && wonIds.size === race.candidates.length && (
+          <p className="text-xs text-(--color-text-tertiary)">
+            후보자 수가 선출 인원을 넘지 않아 투표 없이 당선이 결정된 선거구입니다.
+          </p>
+        )}
         {showResults && finalized && wonIds.size === 0 && (
           <p className="text-xs text-(--color-text-tertiary)">
             득표 순위입니다. 당선인 정보는 선거관리위원회 자료를 확인하는 대로 반영합니다.
@@ -351,7 +357,7 @@ export default function RaceDetailInner({ electionId, raceId }: Props) {
       )}
 
       {/* 광고 — 개표 결과 뒤. 무투표·단독 후보나 득표가 없는 얇은 화면은 제외한다 */}
-      {showResults && race.candidates.length >= 2 && <AdSlot placement="race-result" />}
+      {showResults && hasVotes && race.candidates.length >= 2 && <AdSlot placement="race-result" />}
 
       {/* 시도 페이지로 돌아가기 — 모바일에서 페이지 하단 액션으로도 노출 */}
       <section className="border-t border-(--color-border-primary) pt-4">
