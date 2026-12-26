@@ -10,7 +10,7 @@ import BarChart from "@/components/charts/BarChart";
 import ColorBadge from "@/components/ui/color-badge";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatPercent } from "@/lib/utils";
-import { MEMBER_VOTE_RESULT_MAP } from "@/lib/constants";
+import { MEMBER_PAGE_REVALIDATE, MEMBER_VOTE_RESULT_MAP } from "@/lib/constants";
 import MetricHint from "@/components/ui/metric-hint";
 import { METRIC_DEFINITIONS } from "@/constants/metrics";
 import type { MemberVoteRecord } from "@/types";
@@ -28,16 +28,26 @@ function formatMonth(month: string): string {
 const INITIAL_VOTE_DATES = 3;
 
 export default function AttendanceTab({ memberId, termId }: AttendanceTabProps) {
-  const { data: attendance } = useCongressSuspenseQuery(getAttendance, { memberId, termId });
+  const { data: attendance } = useCongressSuspenseQuery(getAttendance, {
+    memberId,
+    termId,
+    revalidate: MEMBER_PAGE_REVALIDATE,
+  });
   const { data: absenceDetails } = useCongressSuspenseQuery(getAbsenceDetails, {
     memberId,
     termId,
+    revalidate: MEMBER_PAGE_REVALIDATE,
   });
-  const { data: monthlyAtt } = useCongressSuspenseQuery(getMonthlyAttendance, { memberId, termId });
+  const { data: monthlyAtt } = useCongressSuspenseQuery(getMonthlyAttendance, {
+    memberId,
+    termId,
+    revalidate: MEMBER_PAGE_REVALIDATE,
+  });
   const { data: recentVotesData } = useCongressSuspenseQuery(getMemberVotes, {
     memberId,
     termId,
     limit: 20,
+    revalidate: MEMBER_PAGE_REVALIDATE,
   });
 
   const recentVotes = recentVotesData.votes;

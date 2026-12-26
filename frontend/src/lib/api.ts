@@ -237,18 +237,22 @@ export async function getMemberTerms(memberId: string): Promise<MemberTerm[]> {
 export async function getAttendance(params: {
   memberId: string;
   termId: number;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<AttendanceRecord | null> {
   return fetchApi(`/api/attendance?memberId=${params.memberId}&termId=${params.termId}`, {
-    revalidate: 3600,
+    revalidate: params.revalidate ?? 3600,
   });
 }
 
 export async function getAbsenceDetails(params: {
   memberId: string;
   termId: number;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<AbsenceDetail[]> {
   return fetchApi(`/api/attendance/absence?memberId=${params.memberId}&termId=${params.termId}`, {
-    revalidate: 3600,
+    revalidate: params.revalidate ?? 3600,
   });
 }
 
@@ -263,6 +267,8 @@ export async function getBills(params: {
   topic?: string;
   page?: number;
   limit?: number;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<{ bills: Bill[]; total: number }> {
   const searchParams = new URLSearchParams();
   if (params.termId) searchParams.set("termId", String(params.termId));
@@ -275,7 +281,9 @@ export async function getBills(params: {
   if (params.topic) searchParams.set("topic", params.topic);
   if (params.page) searchParams.set("page", String(params.page));
   if (params.limit) searchParams.set("limit", String(params.limit));
-  return fetchApi(`/api/bills?${searchParams.toString()}`, { revalidate: 3600 });
+  return fetchApi(`/api/bills?${searchParams.toString()}`, {
+    revalidate: params.revalidate ?? 3600,
+  });
 }
 
 export async function getBillSummary(termId: number): Promise<BillSummary> {
@@ -325,6 +333,8 @@ export async function getMemberVotes(params: {
   limit?: number;
   result?: string;
   month?: string;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<MemberVotesResponse> {
   const searchParams = new URLSearchParams();
   searchParams.set("termId", String(params.termId));
@@ -333,16 +343,18 @@ export async function getMemberVotes(params: {
   if (params.result) searchParams.set("result", params.result);
   if (params.month) searchParams.set("month", params.month);
   return fetchApi(`/api/members/${params.memberId}/votes?${searchParams.toString()}`, {
-    revalidate: 3600,
+    revalidate: params.revalidate ?? 3600,
   });
 }
 
 export async function getMonthlyAttendance(params: {
   memberId: string;
   termId: number;
+  /** 서버 렌더에서 페이지 재생성 주기에 맞출 때만 넘긴다 */
+  revalidate?: number;
 }): Promise<MonthlyAttendance[]> {
   return fetchApi(`/api/members/${params.memberId}/monthly-attendance?termId=${params.termId}`, {
-    revalidate: 3600,
+    revalidate: params.revalidate ?? 3600,
   });
 }
 
