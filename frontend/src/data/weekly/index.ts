@@ -64,9 +64,11 @@ import w202611w3 from "./2026-11-w3";
 import w202612w1 from "./2026-12-w1";
 import w202612w2 from "./2026-12-w2";
 import w202612w3 from "./2026-12-w3";
+import w202612w4 from "./2026-12-w4";
 
 /** 최신순 정렬 */
 const articles: WeeklyArticle[] = [
+  w202612w4,
   w202612w3,
   w202612w2,
   w202612w1,
