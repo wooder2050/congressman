@@ -2,6 +2,43 @@ import type { BreakingNewsItem } from "./types";
 
 export const breakingNews: BreakingNewsItem[] = [
   {
+    id: "2026-12-27-sunset-bills-filibuster-withdrawal-offer",
+    title:
+      "일몰 법안 8건 본회의 처리 앞둬 — 민주당, 무제한 토론 철회 촉구 · 국민의힘, 탄핵소추 취소안 상정 시 철회 방침",
+    description:
+      "정점식 국민의힘 원내대표는 27일 기자간담회에서 조희대 대법원장 탄핵소추 취소 결의안이 본회의에 상정되면 일몰 법안에 대한 무제한 토론을 철회하겠다고 밝혔습니다. 정 원내대표는 취소 결의안을 두고 여야가 합의하기 어렵다면 더불어민주당(민주당) 의원 전원에게 자유투표를 보장하라고 요구했습니다. 민주당은 29일 본회의에서 청년고용촉진특별법과 예금자보호법 개정안 등 일몰 법안 8건의 처리를 추진하고 있습니다. 김성회 민주당 원내대변인은 이날 서면 브리핑에서 국민의힘에 무제한 토론 방침을 철회하고 본회의에서 법안 처리에 협조하라고 촉구했습니다. 김 원내대변인은 일몰 법안이 연내에 처리되지 않으면 공공기관과 지방공기업의 청년 의무 채용 규정과 전세사기 피해자에 대한 지방세 감면 혜택이 종료된다고 설명했습니다. 청년고용촉진특별법 개정안은 공공기관과 지방공기업이 매년 정원의 3% 이상을 미취업 청년으로 채용하도록 한 규정의 유효기간을 이달 31일에서 2029년 12월 31일까지로 연장하는 내용입니다.",
+    date: "2026-12-27",
+    category: "legislation",
+    items: [
+      {
+        label: "김성회 (민주, 원내대변인, 서면 브리핑)",
+        value: '"필리버스터 방침을 즉각 철회하고, 오는 29일 본회의에서 일몰 법안 처리에 협조하라"',
+        memberId: "88O1334C",
+      },
+      {
+        label: "정점식 (국민의힘, 원내대표, 기자간담회)",
+        value: '"대법원장 탄핵소추 취소 결의안을 상정한다고 한다면 필리버스터를 철회할 계획"',
+        memberId: "LJK4960Z",
+      },
+    ],
+    sources: [
+      {
+        title: "‘탄핵 정국’ 여야 강대강 대치…연말 일몰법안 처리 ‘빨간불’ / 메트로신문",
+        url: "https://www.metroseoul.co.kr/article/20261227500399",
+      },
+      {
+        title:
+          "국힘, 李 대통령의 ‘필버 철회’ 요청에 “曺 대법원장 탄핵 취소 결의안 상정하라” / 경기신문",
+        url: "https://www.kgnews.co.kr/news/article.html?no=925292",
+      },
+      {
+        title: "曺탄핵 후폭풍에 민생법안 줄줄이 발목…청년 일자리 희생양 됐다 / 이데일리",
+        url: "https://www.edaily.co.kr/News/Read?newsId=01685926645682784&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+      },
+    ],
+    active: true,
+  },
+  {
     id: "2026-12-26-president-requests-sunset-bill-filibuster-withdrawal",
     title:
       "이 대통령, 일몰법안 무제한 토론 철회 요청 — 민주당, 29일 처리 협조 촉구 · 국민의힘, 탄핵소추 취소 요구",
