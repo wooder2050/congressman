@@ -2,6 +2,42 @@ import type { BreakingNewsItem } from "./types";
 
 export const breakingNews: BreakingNewsItem[] = [
   {
+    id: "2026-12-31-sunset-bills-negotiations-stall",
+    title:
+      "일몰법안 처리 협상 두 차례 결렬 — 민주당, 추가 협의 방침 · 국민의힘, 자정까지 무제한 토론 방침",
+    description:
+      "여야 원내대표는 31일 오후 국회에서 무제한 토론 중단과 일몰법안 처리 방안을 두 차례 논의했으나 합의에 이르지 못했습니다. 첫 회동은 조정식 국회의장 주재로 열렸으며, 두 번째 회동에는 양당 원내운영수석부대표도 참석했습니다. 더불어민주당(민주당) 한병도 원내대표는 일몰법안 전반에 대한 추가 협의를 이어가겠다고 밝혔으며, 본회의 산회 전에 개별 법률안을 정부로 이송한 전례가 없다는 입장을 밝혔습니다. 국민의힘 정점식 원내대표는 무제한 토론을 자정까지 이어갈 방침을 밝혔으며, 산회해야 이송할 수 있다는 법적 근거가 없다며 가결된 법안의 즉시 이송을 요구했습니다. 지난 29일 시작된 지방세기본법 개정안 무제한 토론이 사흘째 이어지면서 지방교육재정교부금법 개정안 등 일몰법안 5건은 표결에 부쳐지지 않았습니다. 같은 날 본회의를 통과한 청년고용촉진특별법·예금자보호법·지방세특례제한법 개정안 3건도 정부로 이송되지 않은 상태입니다.",
+    date: "2026-12-31",
+    category: "legislation",
+    items: [
+      {
+        label: "한병도 (민주, 원내대표, 두 번째 회동 후)",
+        value: '"서로 논의해보고 고민할 것들을 좀 나눴다"',
+        memberId: "H5476989",
+      },
+      {
+        label: "정점식 (국민의힘, 원내대표, 두 번째 회동 후)",
+        value: '"아직 전혀 합의된 바 없다"',
+        memberId: "LJK4960Z",
+      },
+    ],
+    sources: [
+      {
+        title: "일몰법 회동 결렬… 한병도·정점식 두 차례 협상 모두 빈손 / 뉴스클레임",
+        url: "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089520",
+      },
+      {
+        title: "지방세 1.5조 일몰 위기에도…마지막 날까지 입법 대치 / 서울경제",
+        url: "https://www.sedaily.com/article/20133224?ref=naver",
+      },
+      {
+        title: "청년고용법안 등 일몰법안 8건, 처리 무산 위기 처했다 / 한겨레",
+        url: "https://www.hani.co.kr/arti/politics/politics_general/1294567.html",
+      },
+    ],
+    active: true,
+  },
+  {
     id: "2026-12-30-sunset-bills-government-transfer-dispute",
     title:
       "본회의 통과 일몰법안 3건 이송 시점 공방 — 민주당, 산회 후 이송 입장 · 국민의힘, 즉시 이송 촉구",
