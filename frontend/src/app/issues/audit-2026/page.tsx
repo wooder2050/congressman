@@ -84,11 +84,13 @@ export default async function Audit2026Page() {
   const beforeStart = todayKey < d.start;
   // 종료 뒤엔 오늘·내일 보드(#today)가 사라진다
   const ended = todayKey > d.extendedEnd;
-  const upcomingAudit = pickAuditSchedules(
-    await getUpcomingSchedulesByKeyword(TERM_ID, "국정감사", 100, revalidate).catch(
-      () => [] as Schedule[],
-    ),
-  );
+  const upcomingAudit = ended
+    ? []
+    : pickAuditSchedules(
+        await getUpcomingSchedulesByKeyword(TERM_ID, "국정감사", 100, revalidate).catch(
+          () => [] as Schedule[],
+        ),
+      );
   // 허브에는 일주일 치만 — 국감 기간엔 하루 회의가 수십 건이라 전체는 상임위 페이지에서 본다
   const weekEnd = kstDateKey(now, 7);
   const liveSchedules = upcomingAudit.filter((s) => s.meetingDate <= weekEnd);
@@ -130,7 +132,7 @@ export default async function Audit2026Page() {
           <span className="tabular-nums">최종 갱신 {d.updatedAt}</span>
         </div>
         <p className="text-base text-(--color-text-secondary)">
-          10월 6일~30일 · 상임위원회 17곳 · 피감기관 846곳(국회사무처 집계) —{" "}
+          2026년 10월 6일~30일 · 상임위원회 17곳 · 피감기관 846곳(국회사무처 집계) —{" "}
           {ended
             ? "우리 기관 감사일과 위원회별 증인·쟁점, 주요 질의·답변의 후속 확인을 정리했습니다."
             : "오늘 감사 일정과 우리 기관 감사일, 위원회별 증인·쟁점을 확인하세요."}
@@ -140,7 +142,7 @@ export default async function Audit2026Page() {
             href="/issues/budget-2027"
             className="block rounded-xl border border-(--color-border-primary) bg-(--color-bg-secondary) px-4 py-3 text-sm font-semibold text-(--color-text-primary) no-underline hover:bg-(--color-bg-tertiary)"
           >
-            국감 뒤 이어지는 2027 예산안 심사 — 상임위 예비심사·예결위 일정 보기 →
+            국감 뒤 확정된 2027년 예산 825조 원 — 분야별 금액과 달라진 점 보기 →
           </Link>
         )}
         <nav aria-label="국정감사 페이지 안 바로가기" className="-mx-1 overflow-x-auto">
@@ -234,8 +236,8 @@ export default async function Audit2026Page() {
           emptyText="10월 3일 기록을 시작한 뒤 확인된 변경이 없습니다."
         />
         <p className="text-xs text-(--color-text-tertiary)">
-          위원회 게시판에 계획서 수정본이나 명단 변경이 올라오면 확인한 날짜와 함께 기록합니다(10월
-          3일부터). 확인 이후에도 일정은 바뀔 수 있으니 감사 전날 위원회 공지를 함께 확인하세요.
+          위원회 게시판에 계획서 수정본이나 명단 변경이 올라왔을 때 확인한 날짜와 함께
+          기록했습니다(10월 3일부터).
         </p>
       </section>
 
@@ -253,8 +255,8 @@ export default async function Audit2026Page() {
         <p className="text-sm text-(--color-text-secondary)">
           17개 상임위원회 중 {confirmed.length}곳은 국정감사계획서로 일정을 확인했습니다.
           {reported.length > 0 &&
-            ` ${reported.length}곳은 계획서 원문 확인 전 보도된 예정 일정입니다.`}{" "}
-          나머지는 확인되는 대로 추가합니다.
+            ` ${reported.length}곳은 계획서 원문 확인 전 보도된 예정 일정입니다.`}
+          {pending.length > 0 && " 나머지는 확인되는 대로 추가합니다."}
         </p>
         <div className="grid gap-4">
           {scheduled.map((c) => (
@@ -292,12 +294,16 @@ export default async function Audit2026Page() {
                   {c.changes?.length ? (
                     <>
                       {" · "}
-                      <Link
-                        href={`${auditCommitteePath(c.name)}#changes`}
-                        className="font-semibold text-(--color-primary) hover:underline"
-                      >
-                        변경 {c.changes.length}건
-                      </Link>
+                      {isAuditCommitteePageReady(c) ? (
+                        <Link
+                          href={`${auditCommitteePath(c.name)}#changes`}
+                          className="font-semibold text-(--color-primary) hover:underline"
+                        >
+                          변경 {c.changes.length}건
+                        </Link>
+                      ) : (
+                        <>변경 {c.changes.length}건</>
+                      )}
                     </>
                   ) : (
                     " · 기록된 변경 없음"
@@ -307,7 +313,7 @@ export default async function Audit2026Page() {
               <ul className="mt-3 divide-y divide-(--color-border-primary) text-sm">
                 {/* 상세 페이지가 있는 위원회는 앞 3일만 — 전체 일정은 상세 페이지에서 본다 */}
                 {(isAuditCommitteePageReady(c)
-                  ? remainingAuditDays(c.days, todayKey).slice(0, 3)
+                  ? (ended ? c.days : remainingAuditDays(c.days, todayKey)).slice(0, 3)
                   : c.days
                 ).map((day, i) => (
                   <li key={`${c.short}-${i}`} className="flex gap-3 py-1.5">
@@ -336,26 +342,28 @@ export default async function Audit2026Page() {
           ))}
         </div>
 
-        <div className="rounded-xl border border-dashed border-(--color-border-primary) p-4">
-          <h3 className="text-base font-bold">세부 일정 확인 중</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {pending.map((c) => (
-              <li key={c.name}>
-                <Link
-                  href={`/committees/${encodeURIComponent(c.name)}`}
-                  className="font-semibold hover:underline"
-                >
-                  {c.name}
-                </Link>
-                {c.period ? (
-                  <span className="text-(--color-text-tertiary)"> · {c.period}</span>
-                ) : null}
-                {c.note && <p className="text-(--color-text-secondary)">{c.note}</p>}
-                <AuditSources sources={c.sources} />
-              </li>
-            ))}
-          </ul>
-        </div>
+        {pending.length > 0 && (
+          <div className="rounded-xl border border-dashed border-(--color-border-primary) p-4">
+            <h3 className="text-base font-bold">세부 일정 확인 중</h3>
+            <ul className="mt-2 space-y-2 text-sm">
+              {pending.map((c) => (
+                <li key={c.name}>
+                  <Link
+                    href={`/committees/${encodeURIComponent(c.name)}`}
+                    className="font-semibold hover:underline"
+                  >
+                    {c.name}
+                  </Link>
+                  {c.period ? (
+                    <span className="text-(--color-text-tertiary)"> · {c.period}</span>
+                  ) : null}
+                  {c.note && <p className="text-(--color-text-secondary)">{c.note}</p>}
+                  <AuditSources sources={c.sources} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <AdSlot placement="audit-hub-deep" />
@@ -398,45 +406,51 @@ export default async function Audit2026Page() {
         </details>
       </section>
 
-      <section aria-labelledby="live-title" className="space-y-3">
-        <h2 id="live-title" className="text-2xl font-bold">
-          국회가 공개한 국정감사 회의
-        </h2>
-        <p className="text-xs text-(--color-text-tertiary)">
-          국감 관련 안건이 들어간 국회 공개 회의(증인 변경 등)를 매일 자동으로 가져옵니다. 실제 감사
-          일정 전체는 아니며, 앞으로 일주일 치만 보여 줍니다.
-        </p>
-        {liveSchedules.length > 0 ? (
-          <ul className="divide-y divide-(--color-border-primary) text-sm">
-            {liveSchedules.map((s) => (
-              <li key={s.id} className="flex flex-wrap gap-x-3 py-2">
-                <span className="text-(--color-text-tertiary) tabular-nums">
-                  {formatAuditMd(s.meetingDate.slice(5))} {s.meetingTime}
-                </span>
-                <span className="font-medium">{s.committeeName || s.title}</span>
-                <span className="text-(--color-text-secondary)">
-                  {auditAgendaText(s.agenda, s.title)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {laterCount > 0 && (
+      {/* 종료 뒤엔 숨긴다 — 다음 국감 회의가 등록되면 2026 페이지에 섞인다 */}
+      {!ended && (
+        <section aria-labelledby="live-title" className="space-y-3">
+          <h2 id="live-title" className="text-2xl font-bold">
+            국회가 공개한 국정감사 회의
+          </h2>
           <p className="text-xs text-(--color-text-tertiary)">
-            {liveSchedules.length === 0 ? "앞으로 일주일 안에는 등록된 회의가 없습니다. " : ""}그
-            뒤로 등록된 회의 {laterCount}건은 상임위원회별 페이지에서 볼 수 있습니다.
+            국감 관련 안건이 들어간 국회 공개 회의(증인 변경 등)를 매일 자동으로 가져옵니다. 실제
+            감사 일정 전체는 아니며, 앞으로 일주일 치만 보여 줍니다.
           </p>
-        )}
-        {upcomingAudit.length === 0 && (
-          <p className="text-sm text-(--color-text-secondary)">
-            앞으로 일주일 안에 국감 관련 안건이 들어간 공개 회의가 없습니다. 전체 국회 일정은{" "}
-            <Link href="/schedule" className="text-(--color-primary) underline underline-offset-2">
-              국회 일정
-            </Link>
-            에서 볼 수 있습니다.
-          </p>
-        )}
-      </section>
+          {liveSchedules.length > 0 ? (
+            <ul className="divide-y divide-(--color-border-primary) text-sm">
+              {liveSchedules.map((s) => (
+                <li key={s.id} className="flex flex-wrap gap-x-3 py-2">
+                  <span className="text-(--color-text-tertiary) tabular-nums">
+                    {formatAuditMd(s.meetingDate.slice(5))} {s.meetingTime}
+                  </span>
+                  <span className="font-medium">{s.committeeName || s.title}</span>
+                  <span className="text-(--color-text-secondary)">
+                    {auditAgendaText(s.agenda, s.title)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {laterCount > 0 && (
+            <p className="text-xs text-(--color-text-tertiary)">
+              {liveSchedules.length === 0 ? "앞으로 일주일 안에는 등록된 회의가 없습니다. " : ""}그
+              뒤로 등록된 회의 {laterCount}건은 상임위원회별 페이지에서 볼 수 있습니다.
+            </p>
+          )}
+          {upcomingAudit.length === 0 && (
+            <p className="text-sm text-(--color-text-secondary)">
+              앞으로 일주일 안에 국감 관련 안건이 들어간 공개 회의가 없습니다. 전체 국회 일정은{" "}
+              <Link
+                href="/schedule"
+                className="text-(--color-primary) underline underline-offset-2"
+              >
+                국회 일정
+              </Link>
+              에서 볼 수 있습니다.
+            </p>
+          )}
+        </section>
+      )}
 
       <section id="issues" aria-labelledby="issues-title" className="scroll-mt-32 space-y-4">
         <h2 id="issues-title" className="text-2xl font-bold">
@@ -491,11 +505,11 @@ export default async function Audit2026Page() {
       >
         <p className="text-xs font-medium text-(--color-text-tertiary)">국감 다음 순서</p>
         <p className="mt-1 text-base font-bold text-(--color-text-primary)">
-          2027 예산안 국회 심사 — 일정·절차·주요 사업 →
+          2027년 예산 825조 원 확정 — 분야별 금액·주요 사업 →
         </p>
         <p className="mt-1 text-sm text-(--color-text-secondary)">
-          국감이 끝나면 상임위 예비심사와 예결위 심사가 이어집니다. 11월 30일 위원회 심사 기한, 12월
-          2일 의결 기한까지 정리했습니다.
+          국감 뒤 이어진 심사를 거쳐 12월 2일 국회에서 확정됐습니다. 정부안과 달라진 금액을
+          정리했습니다.
         </p>
       </Link>
 
@@ -504,11 +518,12 @@ export default async function Audit2026Page() {
           이 페이지에 대해
         </h2>
         <p className="text-base leading-relaxed text-(--color-text-secondary)">
-          여야는 8월 25일 정기국회 의사일정에 합의하며 올해 국정감사를{" "}
+          여야는 2026년 8월 25일 정기국회 의사일정에 합의하며 2026년 국정감사를{" "}
           <strong className="text-(--color-text-primary)">10월 6일부터 27일까지 3주간</strong>{" "}
-          열기로 했습니다. 정보위원회와 성평등가족위원회는 10월 30일까지 이어지고, 운영위원회는 29일
-          대통령비서실·30일 국회 소속기관을 감사합니다. 각 상임위원회가 소관 부처·공공기관을 나눠
-          감사하며, 기관별 실제 감사일은 위원회가 채택한 국정감사계획서를 따릅니다.
+          열기로 했습니다. 성평등가족위원회는 10월 29일, 정보위원회는 30일까지 이어졌고,
+          운영위원회는 29일 대통령비서실·30일 국회 소속기관을 감사했습니다. 각 상임위원회가 소관
+          부처·공공기관을 나눠 감사했으며, 기관별 감사일은 위원회가 채택한 국정감사계획서를
+          따랐습니다.
         </p>
         <div className="rounded-xl border border-(--color-border-primary) bg-(--color-bg-secondary) px-4 py-3 text-xs leading-relaxed text-(--color-text-secondary)">
           <span className="font-semibold text-(--color-text-primary)">편집 원칙 </span>

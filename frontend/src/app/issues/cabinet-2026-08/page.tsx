@@ -121,7 +121,6 @@ export default async function CabinetIssuePage() {
           <span className="tabular-nums">
             후보자 {d.ministers.length}명 · 임명 {appointed} · 사퇴·철회 {ended}
           </span>
-          {hearings.length === 0 && <span>청문회 일정 미등록</span>}
         </div>
         <p className="text-base leading-relaxed text-(--color-text-secondary)">{d.lead}</p>
         <div className="rounded-xl border border-(--color-border-primary) bg-(--color-bg-secondary) px-4 py-3 text-xs leading-relaxed text-(--color-text-secondary)">
@@ -139,7 +138,7 @@ export default async function CabinetIssuePage() {
       {/* 6개 부처 전환표 — 모바일은 전환 리스트, 데스크톱은 표 */}
       <section aria-labelledby="ministries-title" className="space-y-3">
         <h2 id="ministries-title" className="text-2xl font-bold">
-          6개 부처, 누가 누구를 잇나
+          6개 부처 장관 지명 결과
         </h2>
         <ul className="divide-y divide-(--color-border-primary) rounded-xl border border-(--color-border-primary) sm:hidden">
           {d.ministers.map((m) => (
@@ -147,7 +146,7 @@ export default async function CabinetIssuePage() {
               <p className="text-xs font-semibold text-(--color-text-tertiary)">{m.ministry}</p>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <span className="text-(--color-text-secondary)">
-                  <span className="sr-only">현 장관 </span>
+                  <span className="sr-only">전임 장관 </span>
                   {m.incumbent ? m.incumbent.name : "공석"}
                 </span>
                 <span aria-hidden="true" className="text-(--color-text-tertiary)">
@@ -158,6 +157,11 @@ export default async function CabinetIssuePage() {
                   {m.name}
                 </a>
                 {m.memberId && <MemberBadge />}
+                {m.status === "withdrawn" && (
+                  <span className="text-xs whitespace-nowrap text-(--color-text-tertiary)">
+                    사퇴
+                  </span>
+                )}
               </p>
               <p className="mt-0.5 text-xs text-(--color-text-tertiary)">
                 {m.currentRole} · 청문 {m.hearingCommittee}
@@ -168,20 +172,20 @@ export default async function CabinetIssuePage() {
         </ul>
         <div className="hidden overflow-x-auto rounded-xl border border-(--color-border-primary) sm:block">
           <table className="w-full text-sm">
-            <caption className="sr-only">6개 부처의 현 장관과 후보자, 청문 상임위</caption>
+            <caption className="sr-only">6개 부처의 전임 장관과 후보자, 청문 상임위</caption>
             <thead className="bg-(--color-bg-secondary) text-left text-xs text-(--color-text-tertiary)">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
                   부처
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  현 장관
+                  전임 장관
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
                   후보자
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  현직
+                  지명 당시 직책
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
                   청문 상임위
@@ -212,11 +216,16 @@ export default async function CabinetIssuePage() {
                     <span className="inline-flex items-center gap-1.5">
                       <a
                         href={`#nominee-${m.slug}`}
-                        className="font-bold text-(--color-text-primary)"
+                        className="font-bold whitespace-nowrap text-(--color-text-primary)"
                       >
                         {m.name}
                       </a>
                       {m.memberId && <MemberBadge />}
+                      {m.status === "withdrawn" && (
+                        <span className="text-xs whitespace-nowrap text-(--color-text-tertiary)">
+                          사퇴
+                        </span>
+                      )}
                     </span>
                   </td>
                   <td className="px-3 py-2.5 text-(--color-text-secondary)">{m.currentRole}</td>
@@ -318,7 +327,7 @@ export default async function CabinetIssuePage() {
       {/* 청와대 인선 */}
       <section aria-labelledby="office-title" className="space-y-3">
         <h2 id="office-title" className="text-2xl font-bold">
-          청와대는 누가 가나
+          청와대 인선
         </h2>
         <ul className="divide-y divide-(--color-border-primary) rounded-xl border border-(--color-border-primary)">
           {d.presidentialOffice.map((p) => (
@@ -350,11 +359,10 @@ export default async function CabinetIssuePage() {
       {/* 복귀하는 장관 */}
       <section aria-labelledby="outgoing-title" className="space-y-3">
         <h2 id="outgoing-title" className="text-2xl font-bold">
-          국회로 돌아오는 장관 {d.outgoing.length}명
+          국회로 돌아온 장관 {d.outgoing.length}명
         </h2>
         <p className="text-sm text-(--color-text-secondary)">
-          후임이 임명되면 이임하고 의원 활동으로 복귀합니다. 실제 이임일이 확인되면 겸직 이력으로
-          전환해 표시합니다.
+          장관직에서 물러나 의원 활동으로 복귀했습니다.
         </p>
         <ul className="divide-y divide-(--color-border-primary) rounded-xl border border-(--color-border-primary)">
           {d.outgoing.map((o) => (
@@ -404,7 +412,7 @@ export default async function CabinetIssuePage() {
           ))}
         </ul>
         <p className="text-xs text-(--color-text-tertiary)">
-          이 페이지는 청문회·임명 결과까지 갱신한 뒤 기록으로 유지됩니다. 오류 정정 요청은{" "}
+          2026년 8월 지명부터 9월 임명 결과까지 정리한 기록입니다. 오류 정정 요청은{" "}
           <Link
             href="/about/methodology"
             className="text-(--color-primary) underline underline-offset-2"

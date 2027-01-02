@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AUDIT_2026, auditCommitteePath, isAuditCommitteePageReady } from "@/data/audit-2026";
-import { formatAuditDate } from "@/lib/audit-format";
 import { formatPropertyAmount } from "@/lib/property-utils";
 import { getElectedLabel } from "@/lib/utils";
 import type { AssetResponse, MemberScorecard, MemberTerm } from "@/types";
@@ -127,9 +126,7 @@ export default function MemberGlanceCard({
             <p className="text-lg font-bold text-(--color-text-primary)">
               {auditCommittees.map((c) => c.short).join("·")}
             </p>
-            {auditCommittees[0].days[0] && (
-              <p>{formatAuditDate(auditCommittees[0].days[0].date)}부터</p>
-            )}
+            {auditCommittees[0].days[0] && <p>10월 감사 기록</p>}
             {/* 위원장·간사만 표시 — 평위원은 생략 */}
             {memberTerm.committeeRoles?.[auditCommittees[0].name] &&
               memberTerm.committeeRoles[auditCommittees[0].name] !== "위원" && (

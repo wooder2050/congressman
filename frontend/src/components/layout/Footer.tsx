@@ -53,11 +53,25 @@ export default function Footer() {
               입법 과정 안내
             </Link>
             <Link
+              href="/elections/2027-04-07"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
+              2027 재보궐선거
+            </Link>
+            <Link
+              href="/issues/budget-2027"
+              prefetch={false}
+              className="underline hover:text-(--color-text-secondary)"
+            >
+              2027 예산
+            </Link>
+            <Link
               href="/local-elections/2026"
               prefetch={false}
               className="underline hover:text-(--color-text-secondary)"
             >
-              6·3 지방선거
+              2026 지방선거
             </Link>
             <Link
               href="/issues/audit-2026"

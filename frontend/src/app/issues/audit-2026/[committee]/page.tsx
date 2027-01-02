@@ -112,6 +112,7 @@ export default async function AuditCommitteePage({ params }: PageProps) {
   const status = auditStatus(new Date());
   // 첫 화면 요약 — 오늘 예정 일정, 없으면 다음 일정(같은 날 여러 감사반이면 모두)
   const todayKey = kstDateKey(new Date());
+  const ended = todayKey > d.extendedEnd;
   const todayDays = c.days.filter((day) => expandAuditDate(day.date).includes(todayKey));
   const remaining = remainingAuditDays(c.days, todayKey);
   const nextDays =
@@ -119,9 +120,11 @@ export default async function AuditCommitteePage({ params }: PageProps) {
   const lastDay = c.days.at(-1);
   const [detail, upcoming] = await Promise.all([
     getCommitteeDetail({ name: c.name, termId: TERM_ID }).catch(() => null),
-    getUpcomingSchedulesByKeyword(TERM_ID, "국정감사", 100, revalidate).catch(
-      () => [] as Schedule[],
-    ),
+    ended
+      ? ([] as Schedule[])
+      : getUpcomingSchedulesByKeyword(TERM_ID, "국정감사", 100, revalidate).catch(
+          () => [] as Schedule[],
+        ),
   ]);
   const members = detail ? sortMembers(detail.members) : [];
   const liveSchedules = pickCommitteeAuditSchedules(upcoming, c.name);
@@ -190,7 +193,7 @@ export default async function AuditCommitteePage({ params }: PageProps) {
               : nextDays.length > 0
                 ? `${todayKey < d.start ? "첫 감사 일정" : "다음 감사 일정"} · ${formatAuditDate(nextDays[0].date)}`
                 : lastDay
-                  ? `수록 일정의 마지막 날짜 · ${formatAuditDate(lastDay.date)}`
+                  ? `2026년 감사 종료 · 마지막 일정 ${formatAuditDate(lastDay.date)}`
                   : "감사 일정 확인 중"}
           </h2>
           {(todayDays.length > 0 ? todayDays : nextDays).length > 0 && (
@@ -205,7 +208,7 @@ export default async function AuditCommitteePage({ params }: PageProps) {
               ))}
             </ul>
           )}
-          <AuditLiveLinks component="committee_summary" committee={c.name} />
+          {!ended && <AuditLiveLinks component="committee_summary" committee={c.name} />}
           <nav aria-label={`${c.short} 국정감사 페이지 안 바로가기`}>
             <ul className="flex flex-wrap gap-2 text-sm">
               {[
@@ -281,7 +284,6 @@ export default async function AuditCommitteePage({ params }: PageProps) {
           {c.checkedAt
             ? `위원회 게시판(계획서·참고자료)을 ${formatAuditMd(c.checkedAt.slice(5))}에 마지막으로 확인했습니다. `
             : ""}
-          확인 이후에도 일정은 바뀔 수 있으니 감사 전날 위원회 공지를 함께 확인하세요.
         </p>
       </section>
 
@@ -382,7 +384,7 @@ export default async function AuditCommitteePage({ params }: PageProps) {
       {members.length > 0 && (
         <section aria-labelledby="members-title" className="space-y-3">
           <h2 id="members-title" className="text-2xl font-bold">
-            감사에 나서는 {c.short} 위원 {members.length}명
+            현재 {c.short} 위원 {members.length}명
           </h2>
           <p className="text-sm text-(--color-text-secondary)">
             이름을 누르면 의원별 의정활동·표결·재산 기록으로 이동합니다.
@@ -403,45 +405,47 @@ export default async function AuditCommitteePage({ params }: PageProps) {
         </section>
       )}
 
-      <section aria-labelledby="live-title" className="space-y-3">
-        <h2 id="live-title" className="text-2xl font-bold">
-          국회가 공개한 {c.short} 국정감사 회의
-        </h2>
-        <p className="text-sm">
-          <span className="mb-2 block font-semibold">감사 당일 생중계</span>
-          <AuditLiveLinks component="committee_live" committee={c.name} />
-          <span className="mt-2 block text-xs text-(--color-text-tertiary)">
-            의사중계 첫 화면의 &lsquo;오늘의 생중계&rsquo;에서 상임위 영상을 고를 수 있습니다. 방송
-            여부·정회 상태는 이곳에서 확인하지 않습니다.
-          </span>
-        </p>
-        {liveSchedules.length > 0 ? (
-          <ul className="divide-y divide-(--color-border-primary) text-sm">
-            {liveSchedules.map((s) => (
-              <li key={s.id} className="flex flex-wrap gap-x-3 py-2">
-                <span className="text-(--color-text-tertiary) tabular-nums">
-                  {formatAuditMd(s.meetingDate.slice(5))} {s.meetingTime}
-                </span>
-                <span className="text-(--color-text-secondary)">
-                  {auditAgendaText(s.agenda, s.title)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-(--color-text-secondary)">
-            앞으로 국감 관련 안건이 들어간 공개 회의가 없습니다(실제 감사 회의는 국회 공개 일정에
-            잡히지 않습니다). 위원회의 법안·회의록은{" "}
-            <Link
-              href={`/committees/${encodeURIComponent(c.name)}`}
-              className="text-(--color-primary) underline underline-offset-2"
-            >
-              {c.name} 페이지
-            </Link>
-            에서 볼 수 있습니다.
+      {!ended && (
+        <section aria-labelledby="live-title" className="space-y-3">
+          <h2 id="live-title" className="text-2xl font-bold">
+            국회가 공개한 {c.short} 국정감사 회의
+          </h2>
+          <p className="text-sm">
+            <span className="mb-2 block font-semibold">감사 당일 생중계</span>
+            <AuditLiveLinks component="committee_live" committee={c.name} />
+            <span className="mt-2 block text-xs text-(--color-text-tertiary)">
+              의사중계 첫 화면의 &lsquo;오늘의 생중계&rsquo;에서 상임위 영상을 고를 수 있습니다.
+              방송 여부·정회 상태는 이곳에서 확인하지 않습니다.
+            </span>
           </p>
-        )}
-      </section>
+          {liveSchedules.length > 0 ? (
+            <ul className="divide-y divide-(--color-border-primary) text-sm">
+              {liveSchedules.map((s) => (
+                <li key={s.id} className="flex flex-wrap gap-x-3 py-2">
+                  <span className="text-(--color-text-tertiary) tabular-nums">
+                    {formatAuditMd(s.meetingDate.slice(5))} {s.meetingTime}
+                  </span>
+                  <span className="text-(--color-text-secondary)">
+                    {auditAgendaText(s.agenda, s.title)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-(--color-text-secondary)">
+              앞으로 국감 관련 안건이 들어간 공개 회의가 없습니다(실제 감사 회의는 국회 공개 일정에
+              잡히지 않습니다). 위원회의 법안·회의록은{" "}
+              <Link
+                href={`/committees/${encodeURIComponent(c.name)}`}
+                className="text-(--color-primary) underline underline-offset-2"
+              >
+                {c.name} 페이지
+              </Link>
+              에서 볼 수 있습니다.
+            </p>
+          )}
+        </section>
+      )}
 
       <nav aria-labelledby="others-title" className="space-y-3">
         <h2 id="others-title" className="text-lg font-bold">

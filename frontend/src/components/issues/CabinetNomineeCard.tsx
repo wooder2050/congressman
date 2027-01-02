@@ -146,7 +146,9 @@ export default function CabinetNomineeCard({
           <dt className="w-24 shrink-0 text-(--color-text-tertiary)">청문 상임위</dt>
           <dd className="font-semibold text-(--color-text-primary)">
             {nominee.hearingCommittee}
-            <span className="ml-1 font-normal text-(--color-text-tertiary)">(예상)</span>
+            {(nominee.status === "nominated" || nominee.status === "hearing_scheduled") && (
+              <span className="ml-1 font-normal text-(--color-text-tertiary)">(예상)</span>
+            )}
           </dd>
         </div>
         {!isMember && (
