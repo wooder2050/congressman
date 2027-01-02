@@ -18,7 +18,9 @@
  * 겸직에서 물러나도 항목을 지우지 말고 endDate만 채운다(이력 보존).
  * member sync가 이를 DB의 cabinetPosition(현재)+cabinetHistory(과거)로 투영한다.
  *
- * 최종 확인: 2026-09-25 (2기 개각 9/22 임명 반영 — 이소영 신규, 안규백·김윤덕 복귀.
+ * 최종 확인: 2027-01-02 (한준호 행안부 장관 12/15 취임 반영, 윤호중 12/14 임기 종료·정동영 12/21 이임 복귀.
+ * 홍익표 통일부·강유정 문체부·임웅순 외교부 장관은 현역 의원이 아니라 대상 아님)
+ * 이전 확인: 2026-09-25 (2기 개각 9/22 임명 반영 — 이소영 신규, 안규백·김윤덕 복귀.
  * 정성호는 8/24 면직 재가·8/26 이임으로 이미 복귀 — 9/23엔 "유임"으로 잘못 봤다. 법무부 장관은 공석)
  */
 interface CabinetTenure {
@@ -29,12 +31,13 @@ interface CabinetTenure {
 
 export const CABINET_TENURES: Record<string, CabinetTenure[]> = {
   // ── 현재 겸직 중(endDate=null) ──
-  M0A1658U: [{ position: '행정안전부 장관', startDate: '2025-07-19', endDate: null }], // 윤호중
-  ARP89147: [{ position: '통일부 장관', startDate: '2025-07-25', endDate: null }], // 정동영
+  BCQ55105: [{ position: '행정안전부 장관', startDate: '2026-12-15', endDate: null }], // 한준호
   XSP20229: [{ position: '기후에너지환경부 장관', startDate: '2025-10-01', endDate: null }], // 김성환
   S824682L: [{ position: '기획예산처 장관', startDate: '2026-03-25', endDate: null }], // 박홍근
   WTR5885Y: [{ position: '중소벤처기업부 장관', startDate: '2026-09-22', endDate: null }], // 이소영(2기 개각)
   // ── 종료된 과거 이력(endDate 있음) ──
+  M0A1658U: [{ position: '행정안전부 장관', startDate: '2025-07-19', endDate: '2026-12-14' }], // 윤호중(후임 한준호 12/15 취임)
+  ARP89147: [{ position: '통일부 장관', startDate: '2025-07-25', endDate: '2026-12-21' }], // 정동영(12/21 이임식, 후임 홍익표)
   V429892C: [{ position: '법무부 장관', startDate: '2025-07-18', endDate: '2026-08-26' }], // 정성호(건강 악화로 사퇴, 8/24 면직 재가·8/26 이임)
   MLH1404S: [{ position: '국무총리', startDate: '2025-07-04', endDate: '2026-06-30' }], // 김민석(제49대 국무총리 후 평의원 복귀)
   TST4507I: [{ position: '국방부 장관', startDate: '2025-07-25', endDate: '2026-09-21' }], // 안규백(후임 강신철 9/22 임명)

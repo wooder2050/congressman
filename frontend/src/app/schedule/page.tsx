@@ -50,7 +50,7 @@ export default async function SchedulePage({ searchParams }: SchedulePageProps) 
             },
             {
               kind: "분석",
-              label: "패스트트랙 330일 → 90일, 국회 룰이 바뀐다 — 8월 국회 최대 쟁점",
+              label: "패스트트랙 330일 → 90일, 2026년 9월 시행된 국회법 개정의 쟁점",
               href: "/weekly/2026-07-w4/패스트트랙-단축-국회법-8월-국회로",
             },
             {

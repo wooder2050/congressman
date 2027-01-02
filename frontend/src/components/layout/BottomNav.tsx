@@ -280,16 +280,17 @@ const ElectionIcon = () => (
 
 /* ── 더보기 메뉴 항목 ── */
 const moreItems = [
-  // 시즌 진입점 — 그 시기 허브를 맨 앞에 둔다(11~12월 예산). 끝난 국감 허브는 기록으로 뒤에 남긴다
-  { href: "/issues/budget-2027", label: "예산", icon: <BudgetIcon /> },
+  // 시즌 진입점 — 그 시기 허브를 맨 앞에 둔다(1~4월 재보궐). 끝난 예산·국감·지방선거 허브는 기록으로 뒤에 남긴다
+  { href: "/elections/2027-04-07", label: "재보궐", icon: <ElectionIcon /> },
   { href: "/today", label: "오늘", icon: <TodayIcon /> },
-  { href: "/local-elections/2026", label: "지방선거", icon: <ElectionIcon /> },
   { href: "/my-district", label: "내 지역구", icon: <DistrictIcon /> },
   { href: "/bookmarks", label: "즐겨찾기", icon: <BookmarkIcon /> },
   { href: "/map", label: "지도", icon: <MapIcon /> },
   { href: "/compare", label: "비교", icon: <CompareIcon /> },
   { href: "/weekly", label: "주간뉴스", icon: <WeeklyIcon /> },
+  { href: "/issues/budget-2027", label: "예산", icon: <BudgetIcon /> },
   { href: "/issues/audit-2026", label: "국감", icon: <AuditIcon /> },
+  { href: "/local-elections/2026", label: "지방선거", icon: <ElectionIcon /> },
   { href: "/committees", label: "위원회", icon: <CommitteesIcon /> },
   { href: "/guide", label: "안내", icon: <GuideIcon /> },
 ];

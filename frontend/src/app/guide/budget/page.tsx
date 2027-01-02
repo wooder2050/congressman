@@ -27,7 +27,7 @@ const budgetProcess = [
     number: "2",
     title: "국회 제출 (회계연도 개시 120일 전)",
     content:
-      "국가재정법에 따라 정부는 회계연도 개시 120일 전(9월 3일)까지 예산안을 국회에 제출해야 합니다. 예산안에는 세입(수입)과 세출(지출) 계획, 기금운용계획 등이 포함됩니다. 2027년도 예산안은 9월 3일 국회에 제출됐습니다.",
+      "국가재정법에 따라 정부는 회계연도 개시 120일 전(9월 3일)까지 예산안을 국회에 제출해야 합니다. 예산안에는 세입(수입)과 세출(지출) 계획, 기금운용계획 등이 포함됩니다. 2027년도 예산안은 2026년 9월 3일 국회에 제출됐습니다.",
   },
   {
     number: "3",
@@ -45,55 +45,55 @@ const budgetProcess = [
     number: "5",
     title: "본회의 의결 (12월 2일까지)",
     content:
-      "예결위 심사를 마친 예산안은 본회의에 상정되어 재적의원 과반수 출석, 출석의원 과반수 찬성으로 확정됩니다. 헌법 제54조에 따라 회계연도 개시 30일 전(12월 2일)까지 의결해야 합니다. 이 날짜는 법정 기한이며, 실제 처리일은 해마다 다를 수 있습니다.",
+      "예결위 심사를 마친 예산안은 본회의에 상정되어 재적의원 과반수 출석, 출석의원 과반수 찬성으로 확정됩니다. 헌법 제54조에 따라 회계연도 개시 30일 전(12월 2일)까지 의결해야 합니다. 이 날짜는 법정 기한이며, 실제 처리일은 해마다 다를 수 있습니다. 2027년도 예산은 2026년 12월 2일 확정됐습니다.",
   },
 ];
 
-// 2027년도 정부 예산안 12대 분야별 재원배분(조원). 출처: 기획예산처 「2026~2030년 국가재정운용계획」(2026.9.1)
-// 분야별 금액에는 분야 간 중복(R&D 등)이 있어 합계가 총지출(820.9조원)과 정확히 같지 않다.
+// 2027년도 확정 예산 12대 분야별 재원배분(조원). 출처: 국회예산정책처 「2027년도 예산안 심의결과」(2026.12)
+// 분야별 금액에는 분야 간 중복(R&D 등)이 있어 합계가 총지출(825.0조원)과 정확히 같지 않다.
 const budgetCategories = [
   {
     name: "보건·복지·고용",
-    amount: "289.0조",
+    amount: "290.3조",
     share: "약 35%",
     description: "기초생활보장, 건강보험, 고용, 연금 등",
   },
   {
     name: "일반·지방행정",
-    amount: "149.0조",
+    amount: "149.8조",
     share: "약 18%",
     description: "지방교부세 등 지방 재원, 일반 행정 등",
   },
   {
     name: "교육",
-    amount: "110.7조",
-    share: "약 13%",
+    amount: "112.4조",
+    share: "약 14%",
     description: "초중고 교육, 대학 지원, 평생교육 등",
   },
   {
     name: "국방",
-    amount: "73.3조",
+    amount: "72.7조",
     share: "약 9%",
     description: "군사력 유지, 방위력 개선, 병력 운영 등",
   },
   {
     name: "산업·중소기업·에너지",
-    amount: "41.2조",
+    amount: "41.0조",
     share: "약 5%",
     description: "산업 지원, 중소기업, 에너지 전환 등",
   },
   {
     name: "R&D(연구개발)",
-    amount: "39.5조",
+    amount: "39.4조",
     share: "약 5%",
     description: "과학기술 연구, 산업 기술 개발 등",
   },
   {
     name: "그 밖의 6개 분야",
-    amount: "121.7조",
+    amount: "122.9조",
     share: "약 15%",
     description:
-      "농림·수산·식품 30.7조, SOC 28.9조, 공공질서·안전 28.8조, 환경 14.6조, 문화·체육·관광 11.6조, 외교·통일 7.1조",
+      "농림·수산·식품 31.6조, 공공질서·안전 29.1조, SOC 28.9조, 환경 14.6조, 문화·체육·관광 11.7조, 외교·통일 7.0조",
   },
 ];
 
@@ -152,7 +152,7 @@ export default function BudgetGuidePage() {
               name: "세금은 주로 어디에 쓰이나요?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "2027년도 정부 예산안(총지출 820조 9천억 원) 기준으로 보건·복지·고용 289조 원(약 35%), 일반·지방행정 149조 원(약 18%), 교육 110.7조 원(약 13%), 국방 73.3조 원(약 9%), 산업·중소기업·에너지 41.2조 원, R&D 39.5조 원 순입니다. 국회 심사에서 바뀔 수 있습니다.",
+                text: "2027년도 확정 예산(총지출 825조 원) 기준으로 보건·복지·고용 290.3조 원(약 35%), 일반·지방행정 149.8조 원(약 18%), 교육 112.4조 원(약 14%), 국방 72.7조 원(약 9%), 산업·중소기업·에너지 41조 원, R&D 39.4조 원 순입니다.",
               },
             },
           ],
@@ -173,9 +173,9 @@ export default function BudgetGuidePage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">국가 예산은 어디에 쓰이나요?</h2>
         <p className="text-sm leading-relaxed text-(--color-text-secondary)">
-          국회가 심사 중인 2027년도 정부 예산안의 총지출은 820조 9천억 원으로, 2026년 본예산(727조
-          9천억 원)보다 12.8% 늘었습니다. 분야별로는 국민의 건강·복지·고용을 위한 예산이 가장
-          큽니다(정부안 기준, 국회 심사에서 바뀔 수 있음).
+          2026년 12월 2일 국회에서 확정된 2027년도 예산의 총지출은 825조 원으로, 2026년 본예산(727조
+          9천억 원)보다 13.3% 늘었습니다. 분야별로는 국민의 건강·복지·고용을 위한 예산이 가장
+          큽니다.
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {budgetCategories.map((cat) => (
@@ -201,22 +201,22 @@ export default function BudgetGuidePage() {
         <p className="text-xs text-(--color-text-tertiary)">
           출처:{" "}
           <a
-            href="https://www.mpb.go.kr/web/main/bbs/b_0001/2629"
+            href="https://www.nabo.go.kr/board/file/down.do?fid=33319814"
             target="_blank"
             rel="noopener noreferrer"
             className="underline"
           >
-            기획예산처 「2027년도 예산안 및 2026~2030년 국가재정운용계획」
+            국회예산정책처 「2027년도 예산안 심의결과」
           </a>{" "}
-          분야별 재원배분 계획(2026.9.1). 분야 간 중복이 있어 분야별 합계는 총지출과 정확히 같지
+          12대 분야별 재원배분(2026.12). 분야 간 중복이 있어 분야별 합계는 총지출과 정확히 같지
           않습니다.
         </p>
       </section>
 
       <p className="rounded-xl border border-(--color-border-primary) bg-(--color-bg-secondary) p-4 text-sm">
-        지금 국회가 심사 중인 2027년도 예산안의 단계·기한·주요 사업은{" "}
+        2027년도 예산의 분야별 확정 금액과 국회에서 달라진 점은{" "}
         <Link href="/issues/budget-2027" className="font-bold underline">
-          2027 예산안 국회 심사
+          2027년 예산 825조 원 확정
         </Link>
         에서 볼 수 있습니다.
       </p>
@@ -282,7 +282,8 @@ export default function BudgetGuidePage() {
         <div className="space-y-3 rounded-xl border border-(--color-border-primary) bg-(--color-bg-primary) p-5">
           <p className="text-sm leading-relaxed text-(--color-text-secondary)">
             결산은 정부가 한 해 동안 예산을 계획대로 사용했는지 사후 점검하는 과정입니다. 정부가
-            결산보고서를 국회에 제출하면, 감사원 감사를 거쳐 국회가 승인합니다.
+            작성한 국가결산보고서는 감사원의 결산검사를 거쳐 국회에 제출되고, 국회가 이를
+            심사합니다.
           </p>
           <p className="text-sm leading-relaxed text-(--color-text-secondary)">
             결산 심사에서 불용액(쓰지 않고 남은 예산)이 과도하거나, 예산 목적과 다르게 집행된 사항이
