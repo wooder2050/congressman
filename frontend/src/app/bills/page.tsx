@@ -6,14 +6,14 @@ import BillListInner from "@/components/bills/BillListInner";
 import BillListSkeleton from "@/components/skeletons/BillListSkeleton";
 
 export const metadata: Metadata = {
-  title: "국회 법안 발의 검색 — 22대 국회 17,200건+ AI 요약",
+  title: "국회 법안 발의 검색 — 22대 국회 24,000건+ AI 요약",
   description:
-    "22대 국회 법안 발의 17,200건+를 검색하세요. AI가 법안을 한 줄로 요약하고, 원문 PDF와 심사 경과를 한 화면에서 확인할 수 있습니다. 위원회·주제별 필터 제공.",
+    "22대 국회 법안 발의 24,000건+를 검색하세요. AI가 법안을 한 줄로 요약하고, 원문 PDF와 심사 경과를 한 화면에서 확인할 수 있습니다. 위원회·주제별 필터 제공.",
   alternates: { canonical: "https://www.lawmake.kr/bills" },
   openGraph: {
-    title: "국회 법안 발의 검색 — 22대 국회 17,200건+ AI 요약",
+    title: "국회 법안 발의 검색 — 22대 국회 24,000건+ AI 요약",
     description:
-      "AI가 법안을 한 줄로 요약. 22대 국회 법안 발의 17,200건+를 검색하고 심사 경과를 추적하세요.",
+      "AI가 법안을 한 줄로 요약. 22대 국회 법안 발의 24,000건+를 검색하고 심사 경과를 추적하세요.",
     url: "https://www.lawmake.kr/bills",
   },
 };
@@ -37,7 +37,7 @@ export default async function BillsPage({ searchParams }: BillsPageProps) {
           "@type": "Dataset",
           name: "22대 국회 발의 법안 데이터",
           description:
-            "제22대 대한민국 국회(2024년 5월 30일 개원)에서 발의된 법안 17,200건 이상을 정리한 데이터셋입니다. 법안 제목, 발의자(대표·공동발의 의원), 발의일, 소관 위원회, 심사 진행 상태(계류·위원회 심사·가결·폐기 등), 분야별 분류 정보를 제공하며, 법안의 제안 이유와 주요 내용 그리고 AI가 생성한 한 줄 요약·구조화 요약·주제 분류를 포함합니다.",
+            "제22대 대한민국 국회(2024년 5월 30일 개원)에서 발의된 법안 24,000건 이상을 정리한 데이터셋입니다. 법안 제목, 발의자(대표·공동발의 의원), 발의일, 소관 위원회, 심사 진행 상태(계류·위원회 심사·가결·폐기 등), 분야별 분류 정보를 제공하며, 법안의 제안 이유와 주요 내용 그리고 AI가 생성한 한 줄 요약·구조화 요약·주제 분류를 포함합니다.",
           url: "https://www.lawmake.kr/bills",
           keywords: ["법안", "발의", "국회", "입법", "법률안"],
           license: "https://www.data.go.kr/ugs/selectPublicDataUseGuide.do",
@@ -76,7 +76,7 @@ export default async function BillsPage({ searchParams }: BillsPageProps) {
           </p>
           <p>
             본회의에서는 재적의원 과반수의 출석과 출석의원 과반수의 찬성으로 법안이 의결됩니다. 22대
-            국회에서는 현재까지 17,200건 이상의 법안이 발의되었으며, 이 중 약 10%가 위원회 심사를
+            국회에서는 현재까지 24,000건 이상의 법안이 발의되었으며, 이 중 약 10%가 위원회 심사를
             통과하여 본회의에서 처리되었습니다. 법안의 심사 진행 상황은 &apos;계류&apos;,
             &apos;위원회 심사 중&apos;, &apos;가결&apos;, &apos;폐기&apos; 등의 상태로 구분됩니다.
           </p>

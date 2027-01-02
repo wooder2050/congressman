@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/elections",
-        destination: "/local-elections/2026",
+        destination: "/elections/2027-04-07",
         permanent: false,
       },
     ];

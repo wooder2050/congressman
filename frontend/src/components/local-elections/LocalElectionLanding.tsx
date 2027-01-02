@@ -123,7 +123,7 @@ export default function LocalElectionLanding({ year }: { year: string }) {
       {/* 투표 안내 + 재보궐선거 */}
       <section className="grid gap-3 sm:grid-cols-2">
         <Link
-          href={`/local-elections/${year}/vote`}
+          href={`/local-elections/${year}/${resultMode ? "results" : "vote"}`}
           className="block rounded-xl border border-(--color-border-primary) bg-(--color-bg-primary) p-5 transition-colors hover:border-(--color-primary) hover:bg-(--color-bg-secondary)"
         >
           <div className="flex items-center gap-3">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AUDIT_2026, auditCommitteePath, isAuditCommitteePageReady } from "@/data/audit-2026";
-import { formatAuditDate } from "@/lib/audit-format";
 
 /**
  * 의원·위원회 페이지에서 해당 상임위의 2026 국정감사 페이지로 보내는 카드.
@@ -30,9 +29,7 @@ export default function AuditCommitteeLinks({
             >
               {c.short} 국감 일정·증인·쟁점 →
             </Link>{" "}
-            <span className="text-(--color-text-tertiary)">
-              {c.days[0] ? `${formatAuditDate(c.days[0].date)}부터` : c.period}
-            </span>
+            <span className="text-(--color-text-tertiary)">2026년 10월 감사 기록</span>
           </li>
         ))}
       </ul>

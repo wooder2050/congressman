@@ -65,18 +65,18 @@ async function buildSitemap(id: number) {
       }),
       urlEntry(`${BASE}${BUDGET_2027.path}`, {
         lastmod: BUDGET_2027.updatedAt,
-        changefreq: "daily",
+        changefreq: "monthly",
         priority: 0.8,
       }),
       urlEntry(`${BASE}${AUDIT_2026.path}`, {
         lastmod: AUDIT_2026.updatedAt,
-        changefreq: "daily",
+        changefreq: "monthly",
         priority: 0.8,
       }),
       ...AUDIT_2026.committees.filter(isAuditCommitteePageReady).map((c) =>
         urlEntry(`${BASE}${auditCommitteePath(c.name)}`, {
           lastmod: AUDIT_2026.updatedAt,
-          changefreq: "daily",
+          changefreq: "monthly",
           priority: 0.7,
         }),
       ),
